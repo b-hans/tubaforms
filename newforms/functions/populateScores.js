@@ -30,7 +30,7 @@ function populateScores (params) {
             type:   'SINGLE'
         });
 
-        const ss = sheet.getParent();
+        const ss = SpreadsheetApp.openById(MASTER_DATA.ssId);
         const scores = ss.getSheetByName(MASTER_DATA.scoresSheet);
         const docs = ss.getSheetByName(PARTS_DATA.docsSheet);
 

@@ -11,12 +11,19 @@ function newTrigger (e) {
 
     try {
 
+        if (sheet.getName() != "Forms") {
+            return true;
+        }
+
         if (a1 == "A1" && value == "clear") {
             CACHE.removeAll(['STATUS', 'RESPONSE_STATUS']);
             Utils.clearDefault(sheet);
         }
         else if (RESPONSE_STATUS == "YES") {
             return responseTrigger(e);
+        }
+        else if (STATUS == "UPLOAD_PDF") {
+            return uploadTrigger(e);
         }
         else if (STATUS == "ADD_PIECE" || STATUS == "EDIT_PIECE") {
             return addPieceTrigger(e);

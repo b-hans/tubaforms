@@ -4,7 +4,7 @@ function existsInput (params) {
     const value = params.value;
     const index = params.index;
 
-    const ss = sheet.getParent();
+    const ss = SpreadsheetApp.openById(MASTER_DATA.ssId);
     const data = ss.getSheetByName(MASTER).getDataRange().getValues();
 
     const headers = data[MASTER_DATA.headerRow-1];

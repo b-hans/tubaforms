@@ -28,6 +28,8 @@ function actionTrigger (e) {
                 }
                 
             case 'Upload part (pdf)':
+                return uploadPartForm({sheet: sheet});
+                
             case 'Create document':
                 display.setValue ("In edit: " + value);
                 return true;

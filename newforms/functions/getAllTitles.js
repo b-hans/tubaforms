@@ -1,7 +1,7 @@
 function getAllTitles (params) {
 
     const sheet = params.sheet;
-    const ss = sheet.getParent();
+    const ss = SpreadsheetApp.openById(MASTER_DATA.ssId);
     const masterData = ss.getSheetByName(MASTER).getDataRange().getValues();
 
     const headers = masterData[MASTER_DATA.headerRow-1];

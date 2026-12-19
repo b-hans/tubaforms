@@ -94,6 +94,7 @@ const MASTER_DATA = {
     headerRow:      3,
     idColumnRange:  "D:D",
     scoresSheet:    "Scores",
+    ssId:           "19OnohNUnoyed0Ky1WSY0mDg2xnK5GVuweNCgAPTGm24",
 }
 
 const RESPONSE_RANGE = "C29";
@@ -118,5 +119,9 @@ const PARTS_DATA = {
     pdfDocColLet:   "G",
     docsSheet:      "Part documents",
     docsStartLine:  15,
+    formClear:      "C9:E24",
+    partsLabel:     "C10",
+    partsLabelText: "Parts: ",
+    partsDropdown:  "D10",
 }
 

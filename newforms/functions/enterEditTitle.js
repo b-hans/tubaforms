@@ -6,7 +6,7 @@ function enterEditTitle (params) {
 
     try {
 
-        const ss = sheet.getParent();
+        const ss = SpreadsheetApp.openById(MASTER_DATA.ssId);
         const masterSheet = ss.getSheetByName(MASTER);
         const masterHeader = masterSheet.getRange(
             MASTER_DATA.headerRow,

@@ -5,7 +5,7 @@ function getNextId (params) {
 
     try {
 
-        const ss = sheet.getParent();
+        const ss = SpreadsheetApp.openById(MASTER_DATA.ssId);
         const mastersheet = ss.getSheetByName(MASTER_DATA.sheetName);
 
         const data = mastersheet.getDataRange().getValues();

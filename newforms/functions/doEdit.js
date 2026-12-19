@@ -69,7 +69,7 @@ function doEdit (params) {
         }
 
         // now update the sheet
-        const ss = sheet.getParent();
+        const ss = SpreadsheetApp.openById(MASTER_DATA.ssId);
         const master = ss.getSheetByName(MASTER_DATA.sheetName);
 
         const idColumn = master.getRange(MASTER_DATA.idColumnRange);

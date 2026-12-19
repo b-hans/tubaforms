@@ -15,7 +15,7 @@ function addTitleForm (params) {
 
         display.setValue ("Working....");
 
-        const ss = sheet.getParent();
+        const ss = SpreadsheetApp.openById(MASTER_DATA.ssId);
         const master = ss.getSheetByName(MASTER);
         const types = ss.getSheetByName(TYPES)
 

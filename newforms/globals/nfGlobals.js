@@ -123,5 +123,6 @@ const PARTS_DATA = {
     partsLabel:     "C10",
     partsLabelText: "Parts: ",
     partsDropdown:  "D10",
+    uploadActions:  ['Actions', 'Return'],
 }
 

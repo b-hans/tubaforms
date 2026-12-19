@@ -5,6 +5,13 @@ function uploadPartForm (params) {
 
     try {
 
+        // assign the new data
+        const inputData = assignInputData({sheet: sheet});
+        CACHE.put('NEW_DATA', JSON.stringify(inputData), 7200);
+
+        console.log (inputData);
+        console.log ("TEST", CACHE.get('OLD_DATA'));
+
         const clearRange = sheet.getRange(PARTS_DATA.formClear);
         const partsList = getPartsList();
         partsList.unshift("Select one");
@@ -33,6 +40,13 @@ function uploadPartForm (params) {
             color:  'black',
             type:   'SINGLE'
         });
+
+        const actionsRange = sheet.getRange(NF_MENU1_DROPDOWN)
+            .setDataValidation(
+                Utils.myGetDataValidation({
+                    list: PARTS_DATA.uploadActions
+                })
+            ).setValue(PARTS_DATA.uploadActions[0])
 
         CACHE.put('STATUS', 'UPLOAD_PDF', 7200);
 

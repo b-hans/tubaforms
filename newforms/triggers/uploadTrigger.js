@@ -11,6 +11,24 @@ function uploadTrigger (e) {
 
         switch(a1) {
 
+            case NF_MENU1_DROPDOWN:
+
+                if (value == "Actions") {
+                    return true;
+                }
+                else if (value == "Return"){
+                    const partsDD = sheet.getRange(PARTS_DATA.partsDropdown);
+                    Utils.clearRange(partsDD);
+                    partsDD.setBackground(NF_IN_COLOR);
+
+                    return addTitleForm({sheet: sheet, type: 'previous'});
+                }
+                else {
+                    range.setValue(e.oldValue);
+                    display.setValue("Invalid!").activate();
+                    return true;
+                }
+
             case PARTS_DATA.partsDropdown:
                 display.setValue ("check: " + value);
                 return true;

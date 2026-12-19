@@ -97,7 +97,7 @@ function doEdit (params) {
 
     }
     catch (error) {
-        display.setValue("Error making changes: " + edit);
+        display.setValue("Error making changes: " + error);
         return false;
     }
 }

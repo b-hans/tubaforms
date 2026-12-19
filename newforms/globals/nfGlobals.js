@@ -1,0 +1,122 @@
+const CACHE = CacheService.getDocumentCache();
+
+const MASTER = "Master";
+const TYPES = "Types";
+
+const NF_TITLE_RANGE = "C3:G4";
+
+const NF_OUTSIDE_RANGE = "A1:I31";
+const NF_INSIDE_RANGE = "C3:G29";
+const NF_INSIDE_TWO = "B2:H30";
+
+const NF_OUTSIDE_WIDTH = 21;
+
+const NF_MENU1_LABEL = "C6";
+const NF_MENU1_DROPDOWN = "D6";
+
+const NF_TITLE_SEARCH_LABEL = "E6";
+const NF_TITLE_SEARCH_INPUT = "F6:G6";
+const NF_TITLE_IN = "F6";
+
+const NF_DISPLAY_MERGE = "C26:G27";
+const NF_DISPLAY = "C26";
+
+const NF_DISPLAY_BACK = "#f4cccc";
+const NF_DISPLAY_FRONT = "#980000";
+const NF_DISPLAY_FONT = "Trebuchet MS";
+
+const NF_OUT_COLOR = "#666666";
+const NF_IN_COLOR = "#f3f3f3";
+
+const NF_FONT_DEFAULT = {
+    family:     "Georgia",
+    size:       10,
+    color:      'black',
+    halign:     'left',
+    valign:     'top'
+}
+
+const NF_TITLE_FONT = {
+    family:     "Comic Sans MS",
+    size:       20,
+    color:      "#1c4587",
+    halign:     "center",
+    valign:     "middle"
+}
+
+// add title
+const ADD_INPUT = {
+    labels:         [
+                        ["Title: "],
+                        ["Type: "],
+                        ["2by2bs no: "],
+                        ["Composer last: "],
+                        ["Composer first: "],
+                        ["Arranger Last: "],
+                        ["Arranger first: "],
+                        ["Length: "],
+                        ["Tempo: "],
+                        ["Date: "],
+                        ["Notes: "],
+                    ],
+    headers:        [
+                        "Title",
+                        "Type",
+                        "Tbyno",
+                        "cLast",
+                        "cFirst",
+                        "aLast",
+                        "aFirst",
+                        "Length",
+                        "Tempo",
+                        "Date",
+                        "Notes"
+                    ],
+    rangeA1:        "C8:C18",
+    inputsA1:       "D8:D18",
+    inputRangeLet:  "D",
+    inputRangeCol:  4,
+    labelsRangeLet: "C",
+    previousLet:    "E",
+    inputRangeNums: [1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 6],
+    inputsStart:    8,
+    idLabel:        "F6",
+    idLabelText:    "Id: ",
+    idInput:        "G6",
+    typeInput:      "D9",
+    clearInput:     "C6:G24",
+    clearPrevRange: "E8:E18",
+}
+
+const MASTER_DATA = {
+    sheetName:      "Master",
+    dataStartRow:   4,
+    headerRow:      3,
+    idColumnRange:  "D:D",
+    scoresSheet:    "Scores",
+}
+
+const RESPONSE_RANGE = "C29";
+const PARTS_DATA = {
+    label:          "F8",
+    labelText:      "Parts (pdf): ",
+    docLabel:       "F15",
+    docText:        "Parts (docs): ",
+    pdfBackground:  "#F8EACB",
+    docBackground:  "#EAD5BD",
+    pdfRange:       "G8:G13",
+    docRange:       "G15:G20",
+    sortOrder:      [
+                        "Euph1",
+                        "Euph2",
+                        "Tuba1",
+                        "Tuba2",
+                        "Combo score",
+                        "Full score"
+                    ],
+    pdfStartLine:   8,
+    pdfDocColLet:   "G",
+    docsSheet:      "Part documents",
+    docsStartLine:  15,
+}
+

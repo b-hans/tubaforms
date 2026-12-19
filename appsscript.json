@@ -1,0 +1,15 @@
+{
+  "timeZone": "America/Chicago",
+  "dependencies": {
+    "libraries": [
+      {
+        "userSymbol": "Utils",
+        "version": "0",
+        "libraryId": "1mrutNmSdGfZ5MUkaS3iXDs3hnx_ggJbx6PToXMj0i0V98nYyl6VfP8Ke",
+        "developmentMode": true
+      }
+    ]    
+  },
+  "exceptionLogging": "STACKDRIVER",
+  "runtimeVersion": "V8"
+}

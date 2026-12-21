@@ -42,11 +42,19 @@
 
           // Send to Apps Script
           google.script.run
-            .withSuccessHandler(function(returnedUrl) {
-              document.getElementById('status').innerText = 'Done! URL: ' + returnedUrl;
-              // Close the modal automatically after 1.5 seconds
-              setTimeout(() => google.script.host.close(), 1500);
-            })
+            .withSuccessHandler(
+              google.script.run
+                .withSuccessHandler(function() {
+                  document.getElementById('status').innerText = 'Done!'
+                  // Close the modal automatically after 1.5 seconds
+                  setTimeout(() => google.script.host.close(), 1500);
+                })
+                .withFailureHandler(function(error) {
+                  document.getElementById('status').innerText = 'Error: ' + error.message;
+                  document.getElementById('uploadBtn').disabled = false;
+                })
+                .rebuildDocs()
+            )
             .withFailureHandler(function(error) {
               document.getElementById('status').innerText = 'Error: ' + error.message;
               document.getElementById('uploadBtn').disabled = false;

@@ -9,9 +9,6 @@ function uploadPartForm (params) {
         const inputData = assignInputData({sheet: sheet});
         CACHE.put('NEW_DATA', JSON.stringify(inputData), 7200);
 
-        console.log (inputData);
-        console.log ("TEST", CACHE.get('OLD_DATA'));
-
         const clearRange = sheet.getRange(PARTS_DATA.formClear);
         const partsList = getPartsList();
         partsList.unshift("Select one");

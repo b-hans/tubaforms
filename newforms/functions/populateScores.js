@@ -37,21 +37,26 @@ function populateScores (params) {
         const data = scores.getDataRange().getValues();
         const headers = data.shift();
 
+        console.log ("test2:", data, headers);
+
         const docsData = docs.getDataRange().getValues();
         const docsHeaders = docsData.shift();
-
 
         let myScores = data.filter (row => 
             row[headers.indexOf('title_id')] === ID
         );
 
-        myScores = customSort({array: myScores, type: "pdf"});
+        if (myScores.length >= 1) {
+            myScores = customSort({array: myScores, type: "pdf"});
+        }
 
         let myDocs = docsData.filter (row =>
            row[docsHeaders.indexOf('title_id')] === ID 
         );
 
-        myDocs = customSort({array:myDocs, type: "doc"});
+        if (myDocs.length >= 1) {
+            myDocs = customSort({array:myDocs, type: "doc"});
+        }
 
         let curLine = PARTS_DATA.pdfStartLine;
 

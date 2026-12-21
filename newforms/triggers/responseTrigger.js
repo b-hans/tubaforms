@@ -19,6 +19,13 @@ function responseTrigger (e) {
 
         switch (value) {
 
+            case "Yes, replace this part":
+                CACHE.put('RESPONSE_STATUS', 'NO', 300);
+                Utils.clearRange(responseRange);
+                responseRange.setBackground(NF_IN_COLOR);
+
+                return uploadDialog ({sheet: sheet, type: 'replace'});
+
             case "Yes, cancel add":
             case "Yes, cancel edit":
                 CACHE.put('RESPONSE_STATUS', 'NO', 300);

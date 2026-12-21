@@ -20,8 +20,6 @@ function customSort (params) {
 
     mapped.sort((a, b) => a[lastCol] - b[lastCol]);
 
-    console.log (mapped);
-
     return mapped.map(row => row.slice(0, -1));
 
 }

@@ -88,6 +88,9 @@ const ADD_INPUT = {
     clearPrevRange: "E8:E18",
 }
 
+/**
+ * const ss = SpreadsheetApp.openById(MASTER_DATA.ssId);
+ */
 const MASTER_DATA = {
     sheetName:      "Master",
     dataStartRow:   4,
@@ -124,5 +127,6 @@ const PARTS_DATA = {
     partsLabelText: "Parts: ",
     partsDropdown:  "D10",
     uploadActions:  ['Actions', 'Return'],
+    pdfDriveId:     '1a4U7WGnbVrocBhY96FmEaR7VWFBo6c66',
 }
 

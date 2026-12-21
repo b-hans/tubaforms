@@ -21,6 +21,10 @@ function uploadTrigger (e) {
                     Utils.clearRange(partsDD);
                     partsDD.setBackground(NF_IN_COLOR);
 
+                    populateScores({
+                        sheet:  sheet, 
+                        ID:     sheet.getRange(ADD_INPUT.idInput).getValue()});
+
                     return addTitleForm({sheet: sheet, type: 'previous'});
                 }
                 else {
@@ -30,8 +34,27 @@ function uploadTrigger (e) {
                 }
 
             case PARTS_DATA.partsDropdown:
-                display.setValue ("check: " + value);
-                return true;
+                if (value == "Select one") {
+                    return true;
+                }
+                
+                if (!isValueInDropdown(range)) {
+                    range.setValue(e.oldValue).activate();
+                    display.setValue("Invalid!");
+                    return true;
+                }
+
+                if (partExists({sheet: sheet, part: value, type: 'pdf'})) {
+                    // sheet.getRange(PARTS_DATA.partsDropdown).setValue("Select one");
+                    return getResponse ({
+                        sheet:      sheet,
+                        list:       ['Yes, replace this part', 'No, return'],
+                        message:    "Warning! " + value + " exists already.",
+                    });
+                }
+                else {
+                    return uploadDialog({sheet: sheet, type: 'new'});
+                }
 
             default:
                 display.setValue ("Invalid!").activate()

@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html>
+  <head>
+    <base target="_top">
+    <style>
+      body { font-family: Arial, sans-serif; padding: 15px; }
+      button { margin-top: 15px; padding: 8px 16px; cursor: pointer; }
+      #status { margin-top: 10px; font-size: 0.9em; color: #555; }
+    </style>
+  </head>
+  <body>
+    <input type="file" id="pdfInput" accept="application/pdf" />
+    <br>
+    <button id="uploadBtn" onclick="uploadFile()">Upload</button>
+    <div id="status"></div>
+
+    <script>
+      function uploadFile() {
+        const fileInput = document.getElementById('pdfInput');
+        const file = fileInput.files[0];
+        
+        if (!file) {
+          alert('Please select a PDF file first.');
+          return;
+        }
+
+        // Disable button to prevent double uploads
+        document.getElementById('uploadBtn').disabled = true;
+        document.getElementById('status').innerText = 'Uploading...';
+
+        const reader = new FileReader();
+        
+        reader.onload = function(e) {
+          // Strip the "data:application/pdf;base64," prefix
+          const base64Data = e.target.result.split(',')[1];
+          
+          const payload = {
+            base64Data: base64Data,
+            mimeType: file.type,
+            fileName: file.name
+          };
+
+          // Send to Apps Script
+          google.script.run
+            .withSuccessHandler(function(returnedUrl) {
+              document.getElementById('status').innerText = 'Done! URL: ' + returnedUrl;
+              // Close the modal automatically after 1.5 seconds
+              setTimeout(() => google.script.host.close(), 1500);
+            })
+            .withFailureHandler(function(error) {
+              document.getElementById('status').innerText = 'Error: ' + error.message;
+              document.getElementById('uploadBtn').disabled = false;
+            })
+            .handleFileUpload(payload);
+        };
+
+        // Read the file as a Base64 Data URL
+        reader.readAsDataURL(file);
+      }
+    </script>
+  </body>
+</html>

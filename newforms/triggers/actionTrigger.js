@@ -35,15 +35,21 @@ function actionTrigger (e) {
                 return true;
 
             case "Cancel edit":
-                return getResponse({
-                    sheet:      sheet,
-                    list:       [
-                                    'Yes, cancel edit',
-                                    'No, return'
-                                ],
-                    message:    "Warning! You will lose data if you cancel now"
+                if (noChanges({sheet: sheet})) {
+                    return startForm({sheet: sheet});
+                }
+                else {
+                    return getResponse({
+                        sheet:      sheet,
+                        list:       [
+                                        'Yes, cancel edit',
+                                        'No, return'
+                                    ],
+                        message:    "Warning! You will lose data if you cancel now"
 
-                });
+                    });
+
+                }
 
             case "Cancel add":
                 return getResponse({

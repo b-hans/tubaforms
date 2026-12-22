@@ -40,13 +40,9 @@ function populateScores (params) {
         const docsData = docs.getDataRange().getValues();
         const docsHeaders = docsData.shift();
 
-        console.log ("here1");
-
         let myScores = data.filter (row => 
             row[headers.indexOf('title_id')] === ID
         );
-
-        console.log ('here2: ' + myScores);
 
         if (myScores.length >= 1) {
             myScores = customSort({array: myScores, type: "pdf"});

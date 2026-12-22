@@ -28,12 +28,21 @@ function processPdfBlob(blob) {
 
   const scores = getScores(pdfUploadObject.title_id);
 
-  console.log (scores);
+  if (scores.length >=1) {
+    const ss = SpreadsheetApp.openById(FORM_ID); 
+    const formSheet = ss.getSheetByName("Forms");
 
-  CACHE.put ('LATEST_UPLOAD', JSON.stringify({
-    part: pdfUploadObject.part,
-    url:  url
-  }), 7200);
+    let curRow = ADD_INPUT.inputsStart;
+    for (let i=0; i<scores.length; i++) {
+      let scoreItem = scores[i];
+      let cellValue = SpreadsheetApp.newRichTextValue()
+        .setText(scoreItem[3])
+        .setLinkUrl(scoreItem[2])
+        .build();
+
+      formSheet.getRange(curRow++, 7).setRichTextValue(cellValue);
+    }
+  }
 
   return url;
 }

@@ -9,5 +9,17 @@ function getScores(title_id) {
         row[headers.indexOf('title_id')] == title_id
     );
 
-    return filteredScores;
+    if (filteredScores.length > 1) {
+        return customSort({
+            array:  filteredScores,
+            type:   'pdf'
+        })
+    }
+    else if (filteredScores.length == 1) {
+        return filteredScores
+    }
+    else {
+        return null;
+    }
+
 }

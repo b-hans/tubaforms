@@ -32,15 +32,22 @@ function processPdfBlob(blob) {
     const ss = SpreadsheetApp.openById(FORM_ID); 
     const formSheet = ss.getSheetByName("Forms");
 
+    const masterSS = SpreadsheetApp.openById(MASTER_DATA.ssId);
+    const scoreSheet = masterSS.getSheetByName(MASTER_DATA.scoresSheet);
+    const headers = scoreSheet.getRange(1, 1, 1, scoreSheet.getLastColumn()).getValues()[0];
+
+    formSheet.getRange(PARTS_DATA.pdfRange).setValue("");
+
     let curRow = ADD_INPUT.inputsStart;
     for (let i=0; i<scores.length; i++) {
       let scoreItem = scores[i];
       let cellValue = SpreadsheetApp.newRichTextValue()
-        .setText(scoreItem[3])
-        .setLinkUrl(scoreItem[2])
+        .setText(scoreItem[headers.indexOf('Part')])
+        .setLinkUrl(scoreItem[headers.indexOf('URL')])
         .build();
 
-      formSheet.getRange(curRow++, 7).setRichTextValue(cellValue);
+      formSheet.getRange(curRow++, PARTS_DATA.pdfDocColNum)
+        .setRichTextValue(cellValue);
     }
   }
 

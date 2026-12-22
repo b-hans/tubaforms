@@ -122,6 +122,7 @@ const PARTS_DATA = {
                     ],
     pdfStartLine:   8,
     pdfDocColLet:   "G",
+    pdfDocColNum:   7,
     docsSheet:      "Part documents",
     docsStartLine:  15,
     formClear:      "C9:E24",

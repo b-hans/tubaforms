@@ -26,5 +26,14 @@ function processPdfBlob(blob) {
 
   scoresSheet.appendRow(row);
 
+  const scores = getScores(pdfUploadObject.title_id);
+
+  console.log (scores);
+
+  CACHE.put ('LATEST_UPLOAD', JSON.stringify({
+    part: pdfUploadObject.part,
+    url:  url
+  }), 7200);
+
   return url;
 }

@@ -27,6 +27,12 @@ function uploadTrigger (e) {
 
                     return addTitleForm({sheet: sheet, type: 'previous'});
                 }
+                else if (value == "Refresh") {
+                    range.setValue("Actions");
+                    const latestUpload = JSON.parse(CACHE.get('LATEST_UPLOAD'));
+                    display.setValue ("check it: " + latestUpload.part);
+                    return true;                    
+                }
                 else {
                     range.setValue(e.oldValue);
                     display.setValue("Invalid!").activate();

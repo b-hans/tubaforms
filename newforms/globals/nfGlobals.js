@@ -126,7 +126,7 @@ const PARTS_DATA = {
     partsLabel:     "C10",
     partsLabelText: "Parts: ",
     partsDropdown:  "D10",
-    uploadActions:  ['Actions', 'Return'],
+    uploadActions:  ['Actions', 'Return', 'Refresh'],
     pdfDriveId:     '1a4U7WGnbVrocBhY96FmEaR7VWFBo6c66',
 }
 

@@ -4,12 +4,23 @@
     <base target="_top">
     <style>
       body { font-family: Arial, sans-serif; padding: 15px; }
+      .field { margin-bottom: 15px; }
+      label { display: black; margin-bottom: 5px; font-weight: bold; }
       button { margin-top: 15px; padding: 8px 16px; cursor: pointer; }
       #status { margin-top: 10px; font-size: 0.9em; color: #555; }
     </style>
   </head>
   <body>
-    <input type="file" id="pdfInput" accept="application/pdf" />
+    <div class="field">
+      <label for="pdfInput">Select PDF:</label>
+      <input type="file" id="pdfInput" accept="application/pdf" />
+    </div>
+
+    <div class="field">
+      <label for="pageNumber">Number of pages:</label>
+      <input type="number" id="pageNumber" name="pageNumber" required />
+    </div>
+
     <br>
     <button id="uploadBtn" onclick="uploadFile()">Upload</button>
     <div id="status"></div>
@@ -18,9 +29,16 @@
       function uploadFile() {
         const fileInput = document.getElementById('pdfInput');
         const file = fileInput.files[0];
+
+        const numPages = document.getElementById('pageNumber');
         
         if (!file) {
           alert('Please select a PDF file first.');
+          return;
+        }
+
+        if (!numPages) {
+          alert('Number of pages is required');
           return;
         }
 
@@ -37,7 +55,8 @@
           const payload = {
             base64Data: base64Data,
             mimeType: file.type,
-            fileName: file.name
+            fileName: file.name,
+            numPages: numPages,
           };
 
           // Send to Apps Script

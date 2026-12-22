@@ -3,59 +3,78 @@
   <head>
     <base target="_top">
     <style>
-      body { font-family: Arial, sans-serif; padding: 15px; }
-      button { margin-top: 15px; padding: 8px 16px; cursor: pointer; }
-      #status { margin-top: 10px; font-size: 0.9em; color: #555; }
+      body { font-family: Arial, sans-serif; padding: 12px; font-size: 14px; }
+      .form-group { margin-bottom: 16px; }
+      label { display: block; font-weight: bold; margin-bottom: 6px; }
+      input[type="file"], input[type="number"] { width: 100%; box-sizing: border-box; padding: 6px; }
+      button { background-color: #1a73e8; color: white; border: none; padding: 10px 16px; border-radius: 4px; cursor: pointer; font-weight: bold; }
+      button:disabled { background-color: #ccc; cursor: not-allowed; }
+      #status { margin-top: 12px; font-size: 13px; color: #333; }
     </style>
   </head>
   <body>
-    <input type="file" id="pdfInput" accept="application/pdf" />
-    <br>
-    <button id="uploadBtn" onclick="uploadFile()">Upload</button>
-    <div id="status"></div>
+    <form id="uploadForm" onsubmit="handleFormSubmit(event)">
+      <div class="form-group">
+        <label for="pdfFile">Select PDF File *</label>
+        <input type="file" id="pdfFile" accept="application/pdf" required>
+      </div>
+
+      <div class="form-group">
+        <label for="pageCount">Number of Pages *</label>
+        <input type="number" id="pageCount" min="1" step="1" placeholder="e.g., 5" required>
+      </div>
+
+      <button type="submit" id="submitBtn">Upload PDF</button>
+      <div id="status"></div>
+    </form>
 
     <script>
-      function uploadFile() {
-        const fileInput = document.getElementById('pdfInput');
+      function handleFormSubmit(e) {
+        e.preventDefault(); // Prevent standard form reload
+
+        const fileInput = document.getElementById('pdfFile');
+        const pageCountInput = document.getElementById('pageCount');
+        const submitBtn = document.getElementById('submitBtn');
+        const statusDiv = document.getElementById('status');
+
         const file = fileInput.files[0];
-        
-        if (!file) {
-          alert('Please select a PDF file first.');
+        const pageCount = pageCountInput.value;
+
+        // Extra safeguard check
+        if (!file || !pageCount || pageCount < 1) {
+          statusDiv.textContent = 'Please select a PDF and enter a valid page count.';
           return;
         }
 
-        // Disable button to prevent double uploads
-        document.getElementById('uploadBtn').disabled = true;
-        document.getElementById('status').innerText = 'Uploading...';
+        // Disable button to prevent duplicate uploads
+        submitBtn.disabled = true;
+        statusDiv.textContent = 'Uploading...';
 
         const reader = new FileReader();
-        
-        reader.onload = function(e) {
+        reader.onload = function(event) {
           // Strip the "data:application/pdf;base64," prefix
-          const base64Data = e.target.result.split(',')[1];
-          
+          const base64Data = event.target.result.split(',')[1];
+
           const payload = {
             base64Data: base64Data,
+            fileName: file.name,
             mimeType: file.type,
-            fileName: file.name
+            pageCount: pageCount
           };
 
-          // Send to Apps Script
           google.script.run
-            .withSuccessHandler(function() {
-              document.getElementById('status').innerText = 'Done!';
-              // Close the modal automatically after 1.5 seconds
-              setTimeout(() => google.script.host.close(), 1500);
-              }
-            )
-            .withFailureHandler(function(error) {
-              document.getElementById('status').innerText = 'Error: ' + error.message;
-              document.getElementById('uploadBtn').disabled = false;
+            .withSuccessHandler(function(response) {
+              statusDiv.textContent = 'Upload complete!';
+              // Close the dialog automatically after a brief pause
+              setTimeout(() => google.script.host.close(), 800);
             })
-            .handleFileUpload(payload);
+            .withFailureHandler(function(error) {
+              submitBtn.disabled = false;
+              statusDiv.textContent = 'Error: ' + error.message;
+            })
+            .processPdfUpload(payload);
         };
 
-        // Read the file as a Base64 Data URL
         reader.readAsDataURL(file);
       }
     </script>

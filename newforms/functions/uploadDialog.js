@@ -29,8 +29,6 @@ function uploadDialog (params) {
 
         showUploadDialog();
 
-        populateScores({sheet:sheet, ID: sheet.getRange(ADD_INPUT.idInput).getValue()});
-
         return true;
     }
     catch (error) {

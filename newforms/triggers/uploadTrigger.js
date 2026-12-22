@@ -21,10 +21,6 @@ function uploadTrigger (e) {
                     Utils.clearRange(partsDD);
                     partsDD.setBackground(NF_IN_COLOR);
 
-                    populateScores({
-                        sheet:  sheet, 
-                        ID:     sheet.getRange(ADD_INPUT.idInput).getValue()});
-
                     return addTitleForm({sheet: sheet, type: 'previous'});
                 }
                 else {

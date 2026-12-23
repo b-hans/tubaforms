@@ -25,6 +25,9 @@ function newTrigger (e) {
         else if (STATUS == "UPLOAD_PDF") {
             return uploadTrigger(e);
         }
+        else if (STATUS == "CREATE_DOC") {
+            return createDocTrigger(e);
+        }
         else if (STATUS == "ADD_PIECE" || STATUS == "EDIT_PIECE") {
             return addPieceTrigger(e);
         }

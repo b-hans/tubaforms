@@ -31,8 +31,7 @@ function actionTrigger (e) {
                 return uploadPartForm({sheet: sheet});
                 
             case 'Create document':
-                display.setValue ("In edit: " + value);
-                return true;
+                return createDocForm({sheet: sheet});
 
             case "Cancel edit":
                 if (noChanges({sheet: sheet})) {

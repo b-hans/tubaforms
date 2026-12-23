@@ -100,6 +100,7 @@ const MASTER_DATA = {
     idColumnRange:  "D:D",
     scoresSheet:    "Scores",
     ssId:           "19OnohNUnoyed0Ky1WSY0mDg2xnK5GVuweNCgAPTGm24",
+    docsSheet:      "Part documents",
 }
 
 const RESPONSE_RANGE = "C29";

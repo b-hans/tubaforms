@@ -26,6 +26,12 @@ function responseTrigger (e) {
 
                 return uploadDialog ({sheet: sheet, type: 'replace'});
 
+            case "Yes, replace this document":
+                CACHE.put('RESPONSE_STATUS', 'NO', 300);
+                Utils.clearRange(responseRange);
+                responseRange.setBackground(NF_IN_COLOR);
+                return createFoldersForDoc({sheet: sheet});
+                
             case "Yes, cancel add":
             case "Yes, cancel edit":
                 CACHE.put('RESPONSE_STATUS', 'NO', 300);

@@ -1,13 +1,9 @@
-function createDocument (e) {
+function createDocument (params) {
 
-    const range = e.range;
-    const value = range.getValue();
-    const a1 = range.getA1Notation();
-
-    const sheet = range.getSheet();
-    const display = sheet.getRange(NF_DISPLAY);
+    const sheet = params.sheet;
     const title_id = sheet.getRange(ADD_INPUT.idInput).getValue();
     const part = sheet.getRange(PARTS_DATA.partsDropdown).getValue();
+    const display = sheet.getRange(NF_DISPLAY);
     const pieceTitle = sheet.getRange(ADD_INPUT.titleInput).getValue();
 
     try {

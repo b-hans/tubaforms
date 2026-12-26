@@ -17,7 +17,9 @@ function createDocTrigger (e) {
                     return true;
                 }
                 else if (value == "Create the document") {
-                    return createDocument(e);
+                    return createDocument({
+                        sheet:  sheet
+                    });
                 }
                 else if (value == "Return"){
                     const partsDD = sheet.getRange(PARTS_DATA.partsDropdown);
@@ -57,11 +59,7 @@ function createDocTrigger (e) {
                     });
                 }
                 else {
-                    return createFoldersForDoc({
-                        sheet:      sheet,
-                        part:       value,
-                        title_id:   sheet.getRange(ADD_INPUT.idInput).getValue(),
-                    });
+                    return createFoldersForDoc({sheet: sheet});
                 }
 
             default:

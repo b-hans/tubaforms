@@ -1,9 +1,9 @@
 function createFoldersForDoc (params) {
-
+    
     const sheet = params.sheet;
-    const part = params.part;
-    const title_id = params.title_id;
-
+    const title_id = sheet.getRange(ADD_INPUT.idInput).getValue();
+    const part = sheet.getRange(PARTS_DATA.partsDropdown).getValue();
+    
     const display = sheet.getRange(NF_DISPLAY);
 
     try {

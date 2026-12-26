@@ -90,6 +90,7 @@ const ADD_INPUT = {
     typeInput:      "D9",
     clearInput:     "C6:G24",
     clearPrevRange: "E8:E18",
+    titleInput:     "D8",
 }
 
 /**

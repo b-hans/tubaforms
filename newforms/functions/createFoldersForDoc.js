@@ -9,39 +9,14 @@ function createFoldersForDoc (params) {
     try {
 
         display.setValue ("Working");
+
+        // get the folder for the jpgs
+        const partFolder = getPartFolder({
+            title_id:   title_id,
+            part:       part,
+            sheet:      sheet,
+        });
         
-        // get documents folder
-        const DOCS_FOLDER = DriveApp.getFolderById(DOCS_FOLDER_ID);
-        if (!DOCS_FOLDER) {
-            display.setValue ("Problem getting documents folder");
-            return false;
-        }
-
-        // first get/create title folder
-        let documentFolder;
-        const documentFolders = DOCS_FOLDER.getFoldersByName(
-            title_id + "_document"
-        );
-
-        if (documentFolders.hasNext()) {
-            documentFolder = documentFolders.next();
-        }
-        else {
-            documentFolder = DriveApp.createFolder(title_id + "_document");
-            documentFolder.moveTo(DOCS_FOLDER);
-        }
-
-        // next get/create part folder
-        const partFolders = documentFolder.getFoldersByName(part);
-        let partFolder;
-        if (!partFolders.hasNext()) {
-            partFolder = DriveApp.createFolder(part);
-            partFolder.moveTo(documentFolder);
-        }
-        else {
-            partFolder = partFolders.next();
-        }
-
         // create the instructions
         const folderUrl = partFolder.getUrl();
         const cellText = "INSTRUCTIONS: \n\n" +

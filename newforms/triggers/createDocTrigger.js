@@ -17,8 +17,7 @@ function createDocTrigger (e) {
                     return true;
                 }
                 else if (value == "Create the document") {
-                    display.setValue ("Next step validate the jpgs");
-                    return true;
+                    return createDocument(e);
                 }
                 else if (value == "Return"){
                     const partsDD = sheet.getRange(PARTS_DATA.partsDropdown);

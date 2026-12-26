@@ -16,10 +16,18 @@ function createDocTrigger (e) {
                 if (value == "Actions") {
                     return true;
                 }
+                else if (value == "Create the document") {
+                    display.setValue ("Next step validate the jpgs");
+                    return true;
+                }
                 else if (value == "Return"){
                     const partsDD = sheet.getRange(PARTS_DATA.partsDropdown);
                     Utils.clearRange(partsDD);
                     partsDD.setBackground(NF_IN_COLOR);
+
+                    const instRange = sheet.getRange(PARTS_DATA.instRange);
+                    Utils.clearRange(instRange);
+                    instRange.setBackground(NF_IN_COLOR);
 
                     return addTitleForm({sheet: sheet, type: 'previous'});
                 }

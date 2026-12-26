@@ -2,6 +2,8 @@ const CACHE = CacheService.getDocumentCache();
 const FORM_ID = '1J1IwyW2SHDPgA6yb7nCw_NFcLiHev533mcpnEdJjjd4'
 // const ss = SpreadsheetApp.openById(FORM_ID);
 
+const DOCS_FOLDER_ID = '100mv4GUBNwLnRuGpxoK5x9IA1eeSVvV1';
+
 const MASTER = "Master";
 const TYPES = "Types";
 
@@ -131,6 +133,8 @@ const PARTS_DATA = {
     partsLabelText: "Parts: ",
     partsDropdown:  "D10",
     uploadActions:  ['Actions', 'Return'],
+    makeDocActions: ['Actions', 'Create the document', 'Return'],
     pdfDriveId:     '1a4U7WGnbVrocBhY96FmEaR7VWFBo6c66',
+    instRange:      'C12:E18',
 }
 

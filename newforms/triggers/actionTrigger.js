@@ -16,25 +16,7 @@ function actionTrigger (e) {
 
             // from setlist edit
             case "Return":
-                // clear range
-                const clearRange = sheet.getRange("C11:G29");
-                Utils.clearRange(clearRange);
-                clearRange.setBackground(NF_IN_COLOR).setValue("");
-
-                const setlistTitleRange = sheet.getRange(SETLIST_DATA.setlistsInput).merge();
-                setlistTitleRange.setValue("")
-                    .setBackground('white')
-                    .setValue('Select one');
-
-                Utils.myBorders({
-                    range:  setlistTitleRange,
-                    color:  'black',
-                    type:   'SINGLE'
-                });
-
-                CACHE.put('STATUS', "SETLISTS", 7200);
-                return setlistForm({sheet: sheet});
-
+                return clearSetlistEdit (e);
 
             case "Setlists":
                 return setlistForm({sheet: sheet});

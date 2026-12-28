@@ -170,5 +170,9 @@ const SETLIST_DATA = {
                                 'Submit edit',
                                 'Return'        
                             ],
+    color1:                 '#FDE2E4',
+    color2:                 '#FFF1E6',
+    headerRow:              18,
+    
 }
 

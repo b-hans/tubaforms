@@ -13,10 +13,14 @@ function getSetlistData (setlist) {
         .map(line => line.trim())  // Removes leading/trailing spaces and tabs
         .filter(line => line !== '');
 
+    const songIds = JSON.parse(myData[headers.indexOf(' Setlist titles')]);
+    const songData = getSongData({songIds: songIds});
+
     const returnValue =  {
         title:      setlist,
         id:         myData[headers.indexOf('Setlist id')],
-        songs:      JSON.parse(myData[headers.indexOf(' Setlist titles')]),
+        songs:      songIds,
+        songData:   songData,
         parts:      parts
     };
 

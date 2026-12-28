@@ -1,4 +1,4 @@
-function editSetlist (params) {
+function editSetlistForm (params) {
 
     const sheet = params.sheet;
     const display = sheet.getRange(SETLIST_DATA.display);
@@ -89,7 +89,7 @@ function editSetlist (params) {
             3,
             setlistData.songData.songsArray.length,
             1
-        ).setNumberFormat(null);
+        ).setNumberFormat(null).setHorizontalAlignment('center');
 
         let curLine = SETLIST_DATA.headerRow + 1;
         for (let i=0; i<setlistData.songData.songsArray.length; i++) {

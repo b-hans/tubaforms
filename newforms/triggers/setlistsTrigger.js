@@ -22,7 +22,7 @@ function setlistsTrigger (e) {
                     return true;
                 }
 
-                return editSetlist({sheet: sheet, setlist: value});
+                return editSetlistForm({sheet: sheet, setlist: value});
 
             default:
                 range.setValue(e.oldValue);

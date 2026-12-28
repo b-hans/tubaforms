@@ -139,3 +139,36 @@ const PARTS_DATA = {
     instRange:      'C12:E18',
 }
 
+const SETLIST_DATA = {
+    displayMerge:           "C8:G9",
+    display:                "C8",
+    setlistsLabel:          "E6",
+    setlistsLableText:      "Setlists: ",
+    setlistsInput:          "F6:G6",
+    setlistBreakTitle:      "F6:G6",
+    setlistSheetName:       "Setlists",
+    actions:                [
+                                'Actions',
+                                'Add a setlist',
+                                'Songs'
+                            ],
+    setlistTitleDropdown:   "F6",
+    setlistIdLabel:         "F6",
+    setlistIdLabelText:     "Setlist id: ",
+    setlistIdInput:         "G6",
+    titleLabel:             "C11",
+    titleLabelText:         "Setlist title: ",
+    titleInput:             "D11",
+    partsBox:               "F11:G16",
+    partsLabel:             "F11",
+    partsLabelText:         "Parts: ",
+    partsStart:             11,
+    partsCol:               "G",
+    partsColNum:            7,
+    editActions:            [
+                                'Actions',
+                                'Submit edit',
+                                'Return'        
+                            ],
+}
+

@@ -26,11 +26,19 @@ function newTrigger (e) {
                 'HEADERS',
                 'OLD_MAPPED',
                 'UPLOAD_OBJECT',
+                'OLD_SETLIST_DATA',
+                'NEW_SETLIST_DATA'
             ]);
             Utils.clearDefault(sheet);
         }
         else if (RESPONSE_STATUS == "YES") {
             return responseTrigger(e);
+        }
+        else if (STATUS == "EDIT_SETLIST") {
+            return editSetlistTrigger(e);
+        }
+        else if (STATUS == "SETLISTS") {
+            return setlistsTrigger(e);
         }
         else if (STATUS == "UPLOAD_PDF") {
             return uploadTrigger(e);

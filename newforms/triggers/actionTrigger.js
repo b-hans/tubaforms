@@ -14,6 +14,31 @@ function actionTrigger (e) {
             case "Add a title":
                 return addTitleForm({sheet: sheet, type: 'add'});
 
+            // from setlist edit
+            case "Return":
+                // clear range
+                const clearRange = sheet.getRange("C11:G29");
+                Utils.clearRange(clearRange);
+                clearRange.setBackground(NF_IN_COLOR).setValue("");
+
+                const setlistTitleRange = sheet.getRange(SETLIST_DATA.setlistsInput).merge();
+                setlistTitleRange.setValue("")
+                    .setBackground('white')
+                    .setValue('Select one');
+
+                Utils.myBorders({
+                    range:  setlistTitleRange,
+                    color:  'black',
+                    type:   'SINGLE'
+                });
+
+                CACHE.put('STATUS', "SETLISTS", 7200);
+                return setlistForm({sheet: sheet});
+
+
+            case "Setlists":
+                return setlistForm({sheet: sheet});
+
             case "Submit edit":
                 if (!validateEdit({sheet: sheet})) {
                     return false;
@@ -83,6 +108,7 @@ function actionTrigger (e) {
                 return true;
 
             case "Start":
+            case "Songs":
                 return startForm({sheet: sheet});
 
             default:

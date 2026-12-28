@@ -101,6 +101,7 @@ function startForm(params) {
                     list: [
                         'Actions',
                         'Add a title',
+                        'Setlists',
                         'Start',
                         'Clear'
                     ]

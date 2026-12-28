@@ -31,8 +31,24 @@ function clearSetlistEdit (e) {
     dataRange.setBackground('White');
 
     const newIn = sheet.getRange("C19:G30").setBackground(NF_IN_COLOR);
-    const newBorder = sheet.getRange("C31:G31").setBackground(NF_OUT_COLOR);
 
+    const ll = sheet.getRange(SETLIST_DATA.leftLeft).setBackground(NF_OUT_COLOR);
+    const lr = sheet.getRange(SETLIST_DATA.rightLeft).setBackground(NF_IN_COLOR)
+        .setBorder(
+            null, true, null, null, null, null, 
+            NF_OUT_COLOR,
+            SpreadsheetApp.BorderStyle.DOUBLE
+        );
+
+    const rr = sheet.getRange(SETLIST_DATA.rightRight).setBackground(NF_OUT_COLOR);
+    const rl = sheet.getRange(SETLIST_DATA.leftRight).setBackground(NF_IN_COLOR)
+        .setBorder(
+            null, null, null, true, null, null,
+            NF_OUT_COLOR,
+            SpreadsheetApp.BorderStyle.DOUBLE
+        );
+
+    const newBorder = sheet.getRange(SETLIST_DATA.bottomBorder).setBackground(NF_OUT_COLOR);
 
     CACHE.put('STATUS', "SETLISTS", 7200);
     return setlistForm({sheet: sheet});

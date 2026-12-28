@@ -156,9 +156,9 @@ const SETLIST_DATA = {
     setlistIdLabel:         "F6",
     setlistIdLabelText:     "Setlist id: ",
     setlistIdInput:         "G6",
-    titleLabel:             "C11",
+    titleLabel:             "C16",
     titleLabelText:         "Setlist title: ",
-    titleInput:             "D11",
+    titleInput:             "D16",
     partsBox:               "F11:G16",
     partsLabel:             "F11",
     partsLabelText:         "Parts: ",
@@ -173,6 +173,15 @@ const SETLIST_DATA = {
     color1:                 '#FDE2E4',
     color2:                 '#FFF1E6',
     headerRow:              18,
-    
+    rightRange:             "A18:B31",
+    leftRange:              "H18:I31",
+    bottomBorder:           "A31:I31",
+    aboveBottom:            "B30:H30",
+    leftLeft:               "A18:A31",
+    rightLeft:              "B18:B31",
+    rightRight:             "I18:I31",
+    leftRight:              "H18:H31",
+    bottomDoubleBorder:     "C30:G30",
+
 }
 

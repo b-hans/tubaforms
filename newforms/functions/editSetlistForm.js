@@ -117,6 +117,21 @@ function editSetlistForm (params) {
 
         checkRange.insertCheckboxes();
 
+        // remove some of the bordering starting with line 18
+
+        const rightRange = sheet.getRange(SETLIST_DATA.rightRange);
+        const leftRange = sheet.getRange(SETLIST_DATA.leftRange);
+
+        Utils.clearRange(rightRange);
+        Utils.clearRange(leftRange);
+
+        rightRange.setBackground('white');
+        leftRange.setBackground('white');
+
+        const bottomDBorder = sheet.getRange(SETLIST_DATA.bottomDoubleBorder)
+            .setBorder(null, null, null, null, null, null);
+
+
         CACHE.put('OLD_SETLIST_DATA', JSON.stringify(setlistData), 7200);
         CACHE.put('NEW_SETLIST_DATA', JSON.stringify(setlistData), 7200);
         CACHE.put('STATUS', 'EDIT_SETLIST', 7200);

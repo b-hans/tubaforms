@@ -16,7 +16,17 @@ function newTrigger (e) {
         }
 
         if (a1 == "A1" && value == "clear") {
-            CACHE.removeAll(['STATUS', 'RESPONSE_STATUS']);
+            CACHE.removeAll([
+                'STATUS', 
+                'RESPONSE_STATUS',
+                'NEW_DATA',
+                'RESPONSE_STATUS',
+                'CURRENT_PART',
+                'OLD_DATA',
+                'HEADERS',
+                'OLD_MAPPED',
+                'UPLOAD_OBJECT',
+            ]);
             Utils.clearDefault(sheet);
         }
         else if (RESPONSE_STATUS == "YES") {

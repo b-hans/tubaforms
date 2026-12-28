@@ -21,7 +21,7 @@ function createFoldersForDoc (params) {
         const folderUrl = partFolder.getUrl();
         const cellText = "INSTRUCTIONS: \n\n" +
                 "Save each page of the score as a .jpg and number them:\n" +
-                "Part 1.jpg, Part 2.jpg, etc.\n\n" +
+                "Part 1.jpg, Part 2.jpg, etc. (670x894 px)\n\n" +
                 "Drag and drop jpg files for this score into this folder: " +
                 "Part folder";
 

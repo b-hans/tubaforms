@@ -14,10 +14,6 @@ function actionTrigger (e) {
             case "Add a title":
                 return addTitleForm({sheet: sheet, type: 'add'});
 
-            // from setlist edit
-            case "Return":
-                return clearSetlistEdit (e);
-
             case "Setlists":
                 return setlistForm({sheet: sheet});
 

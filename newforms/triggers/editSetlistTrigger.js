@@ -13,7 +13,21 @@ function editSetlistTrigger (e) {
         switch (a1) {
 
             case NF_MENU1_DROPDOWN:
-                return actionTrigger(e);
+                sheet.getRange(NF_MENU1_DROPDOWN).setValue("Actions").activate();
+                if (value == "Actions") {
+                    return true;
+                }
+                else if (value == "Submit edit") {
+                    display.setValue ("Coming: " + value);
+                    return true;
+                }
+                else if (value == "Return") {
+                    return clearSetlistEdit (e);
+                }
+                else {
+                    display.setValue("Invalid!");
+                    return true;
+                }
 
             default:
                 range.setValue(e.oldValue);

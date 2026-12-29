@@ -41,6 +41,9 @@ function editSetlistTrigger (e) {
                 else if (value == "Show checked only") {
                     return showCheckedOnly(e);
                 }
+                else if (value == "Show all") {
+                    return showAllSetlist(e);
+                }
                 else {
                     display.setValue("Invalid!");
                     return true;

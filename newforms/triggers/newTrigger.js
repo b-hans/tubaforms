@@ -27,7 +27,9 @@ function newTrigger (e) {
                 'OLD_MAPPED',
                 'UPLOAD_OBJECT',
                 'OLD_SETLIST_DATA',
-                'NEW_SETLIST_DATA'
+                'NEW_SETLIST_DATA',
+                'CURRENT_CHECKED',
+                'CURRENT_OTHER'
             ]);
             Utils.clearDefault(sheet);
         }

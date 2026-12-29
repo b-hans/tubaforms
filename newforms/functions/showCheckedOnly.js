@@ -35,6 +35,10 @@ function showCheckedOnly (e) {
         Utils.clearRange(currentStateRange);
         currentStateRange.setBackground('white');
 
+        // add the new arrays to a cache variable
+        CACHE.put('CURRENT_CHECKED', JSON.stringify(filteredData), 7200);
+        CACHE.put('CURRENT_OTHER', JSON.stringify(otherData), 7200);
+
         let newCheckRange = sheet.getRange(
             SETLIST_DATA.headerRow + 1,
             SETLIST_DATA.checkboxColNum,

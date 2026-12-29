@@ -190,6 +190,6 @@ const SETLIST_DATA = {
     rightRight:             "I18:I31",
     leftRight:              "H18:H31",
     bottomDoubleBorder:     "C30:G30",
-
+    setlistResponse:        "C11",
 }
 

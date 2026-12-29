@@ -8,14 +8,32 @@ function responseTrigger (e) {
 
     try {
 
-        if (a1 != RESPONSE_RANGE) {
+        const STATUS = CACHE.get('STATUS');
+
+        const setlistDisplay = sheet.getRange(SETLIST_DATA.display);
+
+        // setlistDisplay.setValue (STATUS);
+
+        if (STATUS == "EDIT_SETLIST" && a1 != SETLIST_DATA.setlistResponse) {
+            range.setValue(e.oldValue);
+            setlistDisplay.setValue ("Invalid! " + a1);
+            sheet.getRange(SETLIST_DATA.setlistResponse).activate();
+            return true;
+        }
+        else if (STATUS != "EDIT_SETLIST" && a1 != RESPONSE_RANGE) {
             range.setValue(e.oldValue);
             display.setValue ("Invalid!");
             sheet.getRange(RESPONSE_RANGE).activate();
             return true;
         }
 
-        const responseRange = sheet.getRange(RESPONSE_RANGE);
+        let responseRange;
+        if (STATUS == "EDIT_SETLIST") {
+            responseRange = sheet.getRange(SETLIST_DATA.setlistResponse);
+        }
+        else {
+            responseRange = sheet.getRange(RESPONSE_RANGE);
+        }
 
         switch (value) {
 
@@ -25,6 +43,19 @@ function responseTrigger (e) {
                 responseRange.setBackground(NF_IN_COLOR);
 
                 return uploadDialog ({sheet: sheet, type: 'replace'});
+
+            case "No, go back":
+                CACHE.put ('RESPONSE_STATUS', 'NO', 300);
+                Utils.clearRange(responseRange);
+                responseRange.setBackground(NF_IN_COLOR);
+                setlistDisplay.setValue ("Ready!").activate();
+                return true;
+
+            case "Yes, return without saving changes":
+                CACHE.put ('RESPONSE_STATUS', 'NO', 300);
+                Utils.clearRange(responseRange);
+                responseRange.setBackground(NF_IN_COLOR);
+                return clearSetlistEdit (e);
 
             case "Yes, replace this document":
                 CACHE.put('RESPONSE_STATUS', 'NO', 300);

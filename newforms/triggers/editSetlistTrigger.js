@@ -26,17 +26,40 @@ function editSetlistTrigger (e) {
 
         switch (a1) {
 
+            // title input
+            case SETLIST_DATA.titleInput:
+                display.setValue("Ready!");
+                range.activate();
+                return true;
+
             case NF_MENU1_DROPDOWN:
                 sheet.getRange(NF_MENU1_DROPDOWN).setValue("Actions").activate();
                 if (value == "Actions") {
                     return true;
                 }
                 else if (value == "Submit edit") {
-                    display.setValue ("Coming: " + value);
+                    if (!changedSetlist(e)) {
+                        display.setValue ("No changes to make!").activate();
+                        return true;
+                    }
+                    display.setValue ("Now validate");
                     return true;
                 }
                 else if (value == "Return") {
-                    return clearSetlistEdit (e);
+                    if (!changedSetlist(e)) {
+                        return clearSetlistEdit (e);
+                    }
+                    else {
+                        return getResponseSetlist({
+                            sheet:  sheet,
+                            list:   [
+                                        "Yes, return without saving changes",
+                                        "No, go back"
+                                    ],
+                            message:    "Warning! You haven't saved changes\n" +
+                                        "Are you sure?"
+                        });
+                    }
                 }
                 else if (value == "Show checked only") {
                     return showCheckedOnly(e);

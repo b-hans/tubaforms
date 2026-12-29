@@ -129,12 +129,13 @@ function editSetlistForm (params) {
         leftRange.setBackground('white');
 
         const bottomDBorder = sheet.getRange(SETLIST_DATA.bottomDoubleBorder)
-            .setBorder(null, null, null, null, null, null);
-
+            .setBorder(false, false, false, false, false, false);
 
         CACHE.put('OLD_SETLIST_DATA', JSON.stringify(setlistData), 7200);
         CACHE.put('NEW_SETLIST_DATA', JSON.stringify(setlistData), 7200);
         CACHE.put('STATUS', 'EDIT_SETLIST', 7200);
+
+
 
         display.setValue ("Ready!");
         return true;

@@ -10,6 +10,20 @@ function editSetlistTrigger (e) {
 
         display.setValue ("Working....");
 
+        const OLD_SETLIST_DATA = JSON.parse(CACHE.get('OLD_SETLIST_DATA'));
+
+        let tRange = sheet.getRange(
+            SETLIST_DATA.headerRow + 1,
+            SETLIST_DATA.checkboxColNum,
+            OLD_SETLIST_DATA.songData.songsArray.length,
+            1
+        );
+
+        if (isRangeWithin(range, tRange)) {
+            display.setValue ("Ready!");
+            return true;
+        }
+
         switch (a1) {
 
             case NF_MENU1_DROPDOWN:
@@ -23,6 +37,9 @@ function editSetlistTrigger (e) {
                 }
                 else if (value == "Return") {
                     return clearSetlistEdit (e);
+                }
+                else if (value == "Show checked only") {
+                    return showCheckedOnly(e);
                 }
                 else {
                     display.setValue("Invalid!");

@@ -168,11 +168,19 @@ const SETLIST_DATA = {
     editActions:            [
                                 'Actions',
                                 'Submit edit',
+                                'Show checked only',
                                 'Return'        
                             ],
+    otherEditActions:       [
+                                'Actions',
+                                'Submit edit',
+                                'Show all',
+                                'Return'
+                            ],                            
     color1:                 '#FDE2E4',
     color2:                 '#FFF1E6',
     headerRow:              18,
+    checkboxColNum:         3,  
     rightRange:             "A18:B31",
     leftRange:              "H18:I31",
     bottomBorder:           "A31:I31",

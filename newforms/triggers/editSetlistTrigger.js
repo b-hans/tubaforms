@@ -28,8 +28,7 @@ function editSetlistTrigger (e) {
 
             // title input
             case SETLIST_DATA.titleInput:
-                display.setValue("Ready!");
-                range.activate();
+                display.setValue("Ready!").activate();
                 return true;
 
             case NF_MENU1_DROPDOWN:
@@ -42,8 +41,21 @@ function editSetlistTrigger (e) {
                         display.setValue ("No changes to make!").activate();
                         return true;
                     }
-                    display.setValue ("Now validate");
-                    return true;
+
+                    if (!titleValid(e)) {
+                        return false;
+                    }
+                    else {
+                        return getResponseSetlist({
+                            sheet:      sheet,
+                            list:       [
+                                            "Yes, edit this setlist",
+                                            "No, go back"
+                                        ],
+                            message:    "Warning! You are about to make changes to this setlist\n" +
+                                        "Are you sure?"
+                        })        
+                    }
                 }
                 else if (value == "Return") {
                     if (!changedSetlist(e)) {
@@ -51,11 +63,11 @@ function editSetlistTrigger (e) {
                     }
                     else {
                         return getResponseSetlist({
-                            sheet:  sheet,
-                            list:   [
-                                        "Yes, return without saving changes",
-                                        "No, go back"
-                                    ],
+                            sheet:      sheet,
+                            list:       [
+                                            "Yes, return without saving changes",
+                                            "No, go back"
+                                        ],
                             message:    "Warning! You haven't saved changes\n" +
                                         "Are you sure?"
                         });

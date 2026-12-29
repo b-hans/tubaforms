@@ -37,6 +37,14 @@ function responseTrigger (e) {
 
         switch (value) {
 
+            case "Yes, edit this setlist":
+                CACHE.put ('RESPONSE_STATUS', 'NO', 300);
+                Utils.clearRange(responseRange);
+                responseRange.setBackground(NF_IN_COLOR);
+
+                return editSetlist(e);
+
+
             case "Yes, replace this part":
                 CACHE.put('RESPONSE_STATUS', 'NO', 300);
                 Utils.clearRange(responseRange);

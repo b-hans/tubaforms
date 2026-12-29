@@ -79,7 +79,7 @@ function showCheckedOnly (e) {
                 })
             ).setValue('Actions').activate();
 
-        display.setValue ("in show checked only");
+        display.setValue ("Ready!");
         return true;
     }
     catch (error) {

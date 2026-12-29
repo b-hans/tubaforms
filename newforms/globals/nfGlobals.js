@@ -191,5 +191,7 @@ const SETLIST_DATA = {
     leftRight:              "H18:H31",
     bottomDoubleBorder:     "C30:G30",
     setlistResponse:        "C11",
+    setlistDocsSheetName:   "Setlist documents",
+    
 }
 

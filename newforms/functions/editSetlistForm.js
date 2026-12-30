@@ -76,66 +76,12 @@ function editSetlistForm (params) {
                 })
             ).setValue('Actions').activate();
 
-        let headerRange = sheet.getRange("C18:G18")
-            .setHorizontalAlignment('center')
-            .setBackground('black')
-            .setFontColor('white')
-            .setFontLine('none')
-            .setValues([setlistData.songData.headers]);
-
-        // set format of checkbox range to null
-        const checkRange = sheet.getRange(
-            SETLIST_DATA.headerRow + 1,
-            3,
-            setlistData.songData.songsArray.length,
-            1
-        ).setNumberFormat(null).setHorizontalAlignment('center');
-
-        let curLine = SETLIST_DATA.headerRow + 1;
-        for (let i=0; i<setlistData.songData.songsArray.length; i++) {
-            let backColor;
-            if (i % 2 === 0) {
-                backColor = SETLIST_DATA.color1;
-            } else {
-                backColor = SETLIST_DATA.color2;
-            }
-
-            let rowData = setlistData.songData.songsArray[i];
-
-            // construct range
-            let rangeA1 = "C" + curLine + ":G" + curLine;
-
-            let workingRange = sheet.getRange(rangeA1);
-            workingRange.setBackground(backColor)
-                .setFontColor('black')
-                .setFontLine('none')
-                .setValues([rowData]);
-
-            curLine++;
-
+        if (!populateSongs({sheet: sheet, songArray: setlistData.songData.songsArray})) {
+            return false;
         }
 
-        checkRange.insertCheckboxes();
-
-        // remove some of the bordering starting with line 18
-
-        const rightRange = sheet.getRange(SETLIST_DATA.rightRange);
-        const leftRange = sheet.getRange(SETLIST_DATA.leftRange);
-
-        Utils.clearRange(rightRange);
-        Utils.clearRange(leftRange);
-
-        rightRange.setBackground('white');
-        leftRange.setBackground('white');
-
-        const bottomDBorder = sheet.getRange(SETLIST_DATA.bottomDoubleBorder)
-            .setBorder(false, false, false, false, false, false);
-
         CACHE.put('OLD_SETLIST_DATA', JSON.stringify(setlistData), 7200);
-        CACHE.put('NEW_SETLIST_DATA', JSON.stringify(setlistData), 7200);
         CACHE.put('STATUS', 'EDIT_SETLIST', 7200);
-
-
 
         display.setValue ("Ready!");
         return true;

@@ -40,38 +40,9 @@ function showAllSetlist (e) {
 
         const finalFinal = [...newChecked, ...finalOther];
 
-        let newCheckRange = sheet.getRange(
-            SETLIST_DATA.headerRow + 1,
-            SETLIST_DATA.checkboxColNum,
-            finalFinal.length,
-            1
-        ).setNumberFormat(null).setHorizontalAlignment('center');
-
-        let curLine = SETLIST_DATA.headerRow + 1;
-        for (let i=0; i<finalFinal.length; i++) {
-            let backColor;
-            if (i % 2 === 0) {
-                backColor = SETLIST_DATA.color1;
-            } else {
-                backColor = SETLIST_DATA.color2;
-            }
-
-            let rowData = finalFinal[i]
-
-            // construct range
-            let rangeA1 = "C" + curLine + ":G" + curLine;
-
-            let workingRange = sheet.getRange(rangeA1);
-            workingRange.setBackground(backColor)
-                .setFontColor('black')
-                .setFontLine('none')
-                .setValues([rowData]);
-
-            curLine++;
-
+        if (!populateSongs({sheet: sheet, songArray: finalFinal})) {
+            return false;
         }
-
-        newCheckRange.insertCheckboxes();
 
         sheet.getRange(NF_MENU1_DROPDOWN)
             .setDataValidation(

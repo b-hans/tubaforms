@@ -6,52 +6,21 @@ function editSetlist (e) {
 
     try {
         const OLD_SETLIST_DATA = JSON.parse(CACHE.get('OLD_SETLIST_DATA'));
-
-        // delete the old documents
-        const ss = SpreadsheetApp.openById(MASTER_DATA.ssId);
-        const setDocsSheet = ss.getSheetByName(SETLIST_DATA.setlistDocsSheetName);
-        const setDocsData = setDocsSheet.getDataRange().getValues();
-        const setDocsHeaders = setDocsData.shift();
-
         const setlist_id = sheet.getRange(SETLIST_DATA.setlistIdInput).getValue();
-        const setlistIdCol = setDocsHeaders.indexOf('setlist id');
 
-        // first get the rows matching
-        const matchingRows = setDocsData.filter(row => row[setlistIdCol] == setlist_id);
+        if (!deleteSetlistDocs({
+            sheet:          sheet, 
+            setlist_id:     setlist_id,
+        })) {
+            return false;
+        }
 
-        let outText = "";
-
-        // if (matchingRows.length >= 1) {
-        //     for (let i=0; i<matchingRows.length; i++) {
-        //         let item = matchingRows[i];
-        //         let gUrl = item[setDocsHeaders.indexOf('url')];
-        //         let match = gUrl.match(/[-\w]{25,}/);
-
-        //         if (match) {
-        //             const fileId = match[0];
-        //             const file = DriveApp.getFileById(fileId);
-        //             file.setTrashed(true);
-        //         }
-        //     }
-        // }
-
-        // the new data rows
-        const newDocs = setDocsData.filter (row => 
-            row[setlistIdCol] != setlist_id
-        );
-
-        // setDocsSheet
-        const lastRow = setDocsSheet.getLastRow();
-        const lastCol = setDocsSheet.getLastColumn();
-
-        // if (lastRow > 1) {
-        //     setDocsSheet.getRange(2, 1, lastRow - 1, lastCol).clearContent();
-        // }
-
-        // if (newDocs.length > 0 && newDocs[0].length > 0) {
-        //     setDocsSheet.getRange(2, 1, newDocs.length, newDocs[0].length)
-        //         .setValues(newDocs);
-        // }
+        if (!deleteSetlistPdfs({
+            sheet:      sheet,
+            setlist_id: setlist_id,
+        })) {
+            return false;
+        } 
 
         // Now enter the main changes
 
@@ -60,14 +29,17 @@ function editSetlist (e) {
             return false;
         }
 
+        const newTitle = sheet.getRange(SETLIST_DATA.titleInput).getValue().trim();
+
         const newRowMain = [
-            sheet.getRange(SETLIST_DATA.titleInput).getValue().trim(),
+            newTitle,
             setlist_id,
             JSON.stringify(titlesIds),
             "",
             "",
         ];
 
+        const ss = SpreadsheetApp.openById(MASTER_DATA.ssId);
         const setlistSheet = ss.getSheetByName(SETLIST_DATA.setlistSheetName);
         const setlistIdColumn = 2;
 
@@ -76,7 +48,10 @@ function editSetlist (e) {
             return false;
         }
 
-        display.setValue ("check the sheet: " + JSON.stringify(newRowMain));
+        const newSetlistData = getSetlistData(newTitle);
+        CACHE.put('OLD_SETLIST_DATA', JSON.stringify(newSetlistData), 7200);
+
+        display.setValue ("Done!");
         return true;
     }
     catch (error) {

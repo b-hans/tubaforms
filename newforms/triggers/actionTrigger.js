@@ -86,7 +86,6 @@ function actionTrigger (e) {
                 return true;
 
             case "Start":
-            case "Songs":
                 return startForm({sheet: sheet});
 
             default:

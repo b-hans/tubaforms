@@ -11,7 +11,11 @@ function titleValid (e) {
         const oldTitle = OLD_SETLIST_DATA.title;
         const newTitle = sheet.getRange(SETLIST_DATA.titleInput).getValue().trim();
 
-        if (oldTitle == newTitle) {
+        if (!newTitle) {
+            display.setValue ("Title cannot be empty");
+            return false;
+        }
+        else if (oldTitle == newTitle) {
             return true;
         }
 

@@ -190,8 +190,10 @@ const SETLIST_DATA = {
     rightRight:             "I18:I31",
     leftRight:              "H18:H31",
     bottomDoubleBorder:     "C30:G30",
+    songHeaderRange:        "C18:G18",
     setlistResponse:        "C11",
     setlistDocsSheetName:   "Setlist documents",
-    
+    setlistPdfsSheetName:   "Setlist pdfs",
+
 }
 

@@ -13,7 +13,21 @@ function setlistsTrigger (e) {
 
         switch (a1) {
             case NF_MENU1_DROPDOWN:
-                return actionTrigger(e);
+                if (value == "Songs") {
+                    return startForm({sheet: sheet});
+                }
+                else if (value == "Actions") {
+                    display.setValue ("Ready!");
+                    return true;
+                }
+                else if (value == "Add a setlist") {
+                    return addSetlist (e);
+                }
+                else {
+                    display.setValue ("Invalid!")
+                    range.setValue(e.oldValue);
+                    return true;
+                }
 
             case SETLIST_DATA.setlistTitleDropdown:
                 if (!isValueInDropdown(range)) {

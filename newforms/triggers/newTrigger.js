@@ -15,7 +15,7 @@ function newTrigger (e) {
             return true;
         }
 
-        if (a1 == "A1" && value == "clear") {
+        if (a1 == "A1" && value.toLowerCase() == "clear") {
             CACHE.removeAll([
                 'STATUS', 
                 'RESPONSE_STATUS',
@@ -55,10 +55,10 @@ function newTrigger (e) {
         switch (a1) {
 
             case "A1":
-                if (value == "clear") {
+                if (value.toLowerCase() == "clear") {
                     Utils.clearDefault(sheet);
                 }
-                else if (value == "start") {
+                else if (value.toLowerCase() == "start") {
                     return startForm({sheet: sheet});
                 }
                 else {

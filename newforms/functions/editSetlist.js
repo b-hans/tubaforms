@@ -55,15 +55,28 @@ function editSetlist (e) {
 
         // Now enter the main changes
 
-        // const newRowMain = [
-        //     "Setlist name",
-        //     "Setlist id",
-        //     "Setlist titles",
-        //     "Setlist part (empty)",
-        //     "Actions (empty)";
-        // ];
+        const titlesIds = getCheckedIds({sheet: sheet});
+        if (!titlesIds) {
+            return false;
+        }
 
-        display.setValue ("Entering the changes: " + outText);
+        const newRowMain = [
+            sheet.getRange(SETLIST_DATA.titleInput).getValue().trim(),
+            setlist_id,
+            JSON.stringify(titlesIds),
+            "",
+            "",
+        ];
+
+        const setlistSheet = ss.getSheetByName(SETLIST_DATA.setlistSheetName);
+        const setlistIdColumn = 2;
+
+        if (!upsertRowById(setlistSheet, setlistIdColumn, newRowMain)) {
+            display.setValue ("Error upserting");
+            return false;
+        }
+
+        display.setValue ("check the sheet: " + JSON.stringify(newRowMain));
         return true;
     }
     catch (error) {

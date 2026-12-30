@@ -169,12 +169,14 @@ const SETLIST_DATA = {
                                 'Actions',
                                 'Submit edit',
                                 'Show checked only',
+                                'Delete this setlist',
                                 'Return'        
                             ],
     otherEditActions:       [
                                 'Actions',
                                 'Submit edit',
                                 'Show all',
+                                'Delete this setlist',
                                 'Return'
                             ],                            
     color1:                 '#FDE2E4',

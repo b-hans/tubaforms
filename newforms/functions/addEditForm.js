@@ -13,7 +13,8 @@ function addEditForm (params) {
                         'Submit edit',
                         'Upload part (pdf)',
                         'Create document', 
-                        'Cancel edit'
+                        'Cancel edit',
+                        'Delete song'
                     ]
                 })
             )

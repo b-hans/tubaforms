@@ -14,6 +14,10 @@ function actionTrigger (e) {
             case "Add a title":
                 return addTitleForm({sheet: sheet, type: 'add'});
 
+            case "Delete song":
+                display.setValue ("Coming delete song");
+                return true;
+
             case "Setlists":
                 return setlistForm({sheet: sheet});
 

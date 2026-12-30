@@ -62,7 +62,7 @@ function startForm(params) {
             .setFontColor(NF_TITLE_FONT.color)
             .setHorizontalAlignment(NF_TITLE_FONT.halign)
             .setVerticalAlignment(NF_TITLE_FONT.valign)
-            .setValue("2by2bas");
+            .setValue("2by2bas Songs");
 
         Utils.myBorders({
             range:  titleRange,

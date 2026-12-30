@@ -79,6 +79,18 @@ function editSetlistTrigger (e) {
                 else if (value == "Show all") {
                     return showAllSetlist(e);
                 }
+                else if (value == "Delete this setlist") {
+                    return getResponseSetlist({
+                        sheet:      sheet,
+                        list:       [
+                                        "Yes, remove this setlist",
+                                        "No, go back"
+                                    ],
+                        message:    "Warning! You are about to delete the " +
+                                    "setlist and all related documents. This cannot by undone.\n" +
+                                    "Do you wish to contine?"
+                    })
+                }
                 else {
                     display.setValue("Invalid!");
                     return true;

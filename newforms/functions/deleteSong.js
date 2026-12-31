@@ -50,9 +50,38 @@ function deleteSong (e) {
 
         }
 
-        display.setValue ("Do your checks scores");
-
         // delete all documents and folders
+        const partsSheet = ss.getSheetByName(MASTER_DATA.docsSheet);
+        const partsData = partsSheet.getDataRange().getValues();
+        const partsHeaders = partsData.shift();
+
+        const filteredParts = partsData.filter(row => 
+            row[partsHeaders.indexOf('title_id')] == song_id
+        );
+
+        if (filteredParts.length >= 1) {
+            // get name of folder to delete
+            const docFolderName = song_id + "_document";
+
+            if (!deleteNamedSubfolder(docFolderName)) {
+                return false;
+            }
+
+            const newPartsData = partsData.filter(row => 
+                row[partsHeaders.indexOf('title_id')] != song_id
+            );
+
+            newPartsData.unshift(partsHeaders);
+
+            partsSheet.clearContents();
+
+            if (newPartsData.length > 0 && newPartsData[0].length > 0) {
+                partsSheet.getRange(1, 1, newPartsData.length, newPartsData[0].length)
+                    .setValues(newPartsData);
+            }
+
+
+        }
 
         // remove from setlists
 

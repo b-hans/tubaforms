@@ -15,8 +15,13 @@ function actionTrigger (e) {
                 return addTitleForm({sheet: sheet, type: 'add'});
 
             case "Delete song":
-                display.setValue ("Coming delete song");
-                return true;
+                return getResponse ({
+                    sheet:      sheet,
+                    list:       ['Yes, delete this song', 'No, return'],
+                    message:    "Warning! You are about to delete this song " +
+                                "and all documents associated with it\n" +
+                                "This cannot be undone. Are you sure?"
+                });
 
             case "Setlists":
                 return setlistForm({sheet: sheet});

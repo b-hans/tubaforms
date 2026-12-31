@@ -37,6 +37,12 @@ function responseTrigger (e) {
 
         switch (value) {
 
+            case "Yes, delete this song":
+                CACHE.put ('RESPONSE_STATUS', 'NO', 300);
+                Utils.clearRange(responseRange);
+                responseRange.setBackground(NF_IN_COLOR);
+                return deleteSong(e);
+
             case "Yes, remove this setlist":
                 CACHE.put ('RESPONSE_STATUS', 'NO', 300);
                 Utils.clearRange(responseRange);

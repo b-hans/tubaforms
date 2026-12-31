@@ -114,14 +114,32 @@ function deleteSong (e) {
 
         }
 
-
         setlistSongsRange.setValues(currentSetlistSongData);
-
-        display.setValue ("check console");
 
         // update song master
 
-        // display.setValue ("Song deleted!")
+        const songsSheet = ss.getSheetByName(MASTER_DATA.sheetName);
+        const songsHeaders = songsSheet.getRange(3, 1, 1, songsSheet.getLastColumn())
+            .getValues()[0];
+        const songsIdColumn = songsHeaders.indexOf('ID') + 1;
+
+        const idRange = songsSheet.getRange(
+            1,
+            songsIdColumn,
+            songsSheet.getLastRow(),
+            1
+        ).getValues().flat();
+
+        const rowIndex = idRange.findIndex(row => row == parseInt(song_id)) + 1;
+
+        songsSheet.deleteRow(rowIndex);
+
+        if (!startForm({sheet: sheet})) {
+            return false;
+        }
+
+        display.setValue ("Song deleted!");
+
         return true;
     }
     catch (error) {

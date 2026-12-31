@@ -84,6 +84,40 @@ function deleteSong (e) {
         }
 
         // remove from setlists
+        const setlistSheet = ss.getSheetByName(SETLIST_DATA.setlistSheetName);
+        const setlistHeaders = setlistSheet.getRange(
+            1,
+            1,
+            1,
+            setlistSheet.getLastColumn()
+        ).getValues()[0];
+
+        const setlistSongsColumn = setlistHeaders.indexOf(' Setlist titles') + 1;
+
+        // get the column of data for the setlist songs
+        const setlistSongsRange = setlistSheet.getRange(
+            2,
+            setlistSongsColumn,
+            setlistSheet.getLastRow() - 1,
+            1
+        );
+
+        const currentSetlistSongData = setlistSongsRange.getValues();
+
+        for (let i=0; i<currentSetlistSongData.length; i++) {
+            let item = JSON.parse(currentSetlistSongData[i]);
+
+            if (item.includes(parseInt(song_id))) {
+                const fItem = item.filter (row => row != parseInt(song_id));
+                currentSetlistSongData[i] = [JSON.stringify(fItem)];
+            }
+
+        }
+
+
+        setlistSongsRange.setValues(currentSetlistSongData);
+
+        display.setValue ("check console");
 
         // update song master
 

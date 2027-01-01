@@ -2,6 +2,11 @@ const CACHE = CacheService.getDocumentCache();
 const FORM_ID = '1J1IwyW2SHDPgA6yb7nCw_NFcLiHev533mcpnEdJjjd4'
 // const ss = SpreadsheetApp.openById(FORM_ID);
 
+// setlist document ids, etc.
+const BLANK_IMAGE_ID = "1NLy2nz_BBGoCODldkg8bPaF2djgTM_NCZtEaWFFBsLY";
+const SETLISTS_FOLDER_ID = "18vZYH2lofBdVG31VK6rDcV6tTkf9LNZl";
+
+
 const DOCS_FOLDER_ID = '100mv4GUBNwLnRuGpxoK5x9IA1eeSVvV1';
 
 const MASTER = "Master";

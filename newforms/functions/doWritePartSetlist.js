@@ -6,6 +6,11 @@ function doWritePartSetlist (params) {
 
     try {
 
+        const ss = SpreadsheetApp.openById(MASTER_DATA.ssId);
+        const docsSheet = ss.getSheetByName(MASTER_DATA.docsSheet);
+        const docsData = docsSheet.getDataRange().getValues();
+        const docsHeaders = docsData.shift();
+
         const part = SAVE_SETLIST.part;
         const title = SAVE_SETLIST.setlistData.title;
         const setlist_id = SAVE_SETLIST.setlistData.id;
@@ -51,8 +56,6 @@ function doWritePartSetlist (params) {
             moveDoc.moveTo(SETLISTS_FOLDER);
         }
 
-        let titlesPagesArray = [];
-
         let sortedArray = songData.toSorted((a, b) => 
             a[songHeaders.indexOf('Title')]
                 .localeCompare(b[songHeaders.indexOf('Title')], 
@@ -65,20 +68,38 @@ function doWritePartSetlist (params) {
             docsArray = docsArray.concat(blankImages);
         }
 
-        for (let i=0; i<sortedArray.length; i++) {
+        let titlesPagesArray = sortedArray.map (row => ({
+                page_number:    null,
+                title:          row[songHeaders.indexOf('Title')],
+                id:             row[songHeaders.indexOf('ID')]
 
-            let title = sortedArray[i];
-            titlesPagesArray.push ({
-                title:          title[songHeaders.indexOf('Title')],
-                id:             title[songHeaders.indexOf('ID')],
-                page_number:    null
-            });
+        }));
+
+        let titles = songData.map (row => ({
+                id:     row[songHeaders.indexOf('ID')],
+                title:  row[songHeaders.indexOf('Title')],
+                docs:   [],
+        }));
+
+        let tester = docsData.filter(row => {
+            row[docsHeaders.indexOf('title_id')] == 168 
+        });
+
+        // insert the parts
+        for (let i=0; i<titles.length; i++) {
+            let item = titles[i];
+
+            let tFilter = docsData.filter(row => 
+                row[docsHeaders.indexOf('title_id')] == item.id && 
+                row[docsHeaders.indexOf('part')] == part
+            );
+
+            titles[i].docs = tFilter;
 
         }
 
-        console.log (titlesPagesArray);
+        display.setValue ("Next");
 
-        display.setValue ("Next: " + docName);
         // display.setValue ("Now ready to write the doc: " + overwrite);
         return true;
     }

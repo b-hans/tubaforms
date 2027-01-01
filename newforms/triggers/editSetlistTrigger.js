@@ -36,6 +36,14 @@ function editSetlistTrigger (e) {
                 if (value == "Actions") {
                     return true;
                 }
+                else if (value == "Print setlist") {
+                    if (changedSetlist(e)) {
+                        display.setValue ("You must save your changes before printing");
+                        return true;
+                    }
+                    
+                    return printSetlistForm(e);
+                }
                 else if (value == "Submit edit") {
                     if (!changedSetlist(e)) {
                         display.setValue ("No changes to make!").activate();

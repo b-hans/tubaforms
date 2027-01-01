@@ -8,8 +8,10 @@ function editSetlistForm (params) {
 
         display.setValue ("Working....");
 
+        // get data for the setlist
         const setlistData = getSetlistData(setlistTitle);
 
+        // start building the new form elements
         const breakApart = sheet.getRange(SETLIST_DATA.setlistBreakTitle);
         Utils.clearRange(breakApart);
         breakApart.setBackground(NF_IN_COLOR);
@@ -45,6 +47,7 @@ function editSetlistForm (params) {
             type:   'SINGLE'
         });
 
+        // get the part links
         const partsRange = sheet.getRange(SETLIST_DATA.partsBox)
             .setBackground('white');
         Utils.myBorders({
@@ -58,13 +61,17 @@ function editSetlistForm (params) {
             .setHorizontalAlignment('right');
 
         if (setlistData.parts.length >= 1) {
+            let pHeaders = setlistData.pHeaders;
             let curLine = SETLIST_DATA.partsStart;
             for (let i=0; i<setlistData.parts.length; i++) {
                 let item = setlistData.parts[i];
+                let richText = SpreadsheetApp.newRichTextValue()
+                    .setText(item[pHeaders.indexOf('part name')])
+                    .setLinkUrl(item[pHeaders.indexOf('url')])
+                    .build();
 
                 sheet.getRange(curLine++, SETLIST_DATA.partsColNum)
-                    .setValue(item)
-                    .setFontLine("none");
+                    .setRichTextValue(richText);
             }
         }
 

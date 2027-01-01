@@ -15,24 +15,29 @@ function getSetlistData (setlist) {
     let songData;
     let myTitle;
     let setlist_id;
+    let pHeaders;
     if (setlist) {
         myData = data.find(row => row[headers.indexOf('Setlist name')] == setlist);
-
-        parts = myData[headers.indexOf('Setlist part')]
-            .replace(/<[^>]*>?/gm, '') // Strips HTML tags (if applicable)
-            .split(/\r?\n/)            // Splits on both Windows (\r\n) and Unix (\n) line breaks
-            .map(line => line.trim())  // Removes leading/trailing spaces and tabs
-            .filter(line => line !== '');
-
         songIds = JSON.parse(myData[headers.indexOf(' Setlist titles')]);
         songData = getSongData({songIds: songIds});
         myTitle = setlist;
         setlist_id = myData[headers.indexOf('Setlist id')]; 
+
+        // let 's get the parts
+        const partsSheet = ss.getSheetByName(SETLIST_DATA.setlistDocsSheetName);
+        const partsData = partsSheet.getDataRange().getValues();
+        const partsHeaders = partsData.shift();
+        pHeaders = partsHeaders;
+
+        parts = partsData.filter(row => 
+            row[partsHeaders.indexOf('setlist id')] == setlist_id
+        );
+
     }
     else {
         songData = getSongData({songIds: []});
         songIds = [];
-        parts = "";
+        parts = [];
         myTitle = "";
 
         let setlistIds = sheet.getRange(
@@ -52,7 +57,8 @@ function getSetlistData (setlist) {
         id:         setlist_id,
         songs:      songIds,
         songData:   songData,
-        parts:      parts
+        parts:      parts,
+        pHeaders:   pHeaders,
     };
 
     return returnValue;

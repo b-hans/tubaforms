@@ -28,12 +28,16 @@ function newTrigger (e) {
                 'UPLOAD_OBJECT',
                 'OLD_SETLIST_DATA',
                 'CURRENT_CHECKED',
-                'CURRENT_OTHER'
+                'CURRENT_OTHER',
+                'SAVE_SETLIST',
             ]);
             Utils.clearDefault(sheet);
         }
         else if (RESPONSE_STATUS == "YES") {
             return responseTrigger(e);
+        }
+        else if (STATUS == "PRINT_SETLIST") {
+            return printSetlistTrigger(e);
         }
         else if (STATUS == "EDIT_SETLIST") {
             return editSetlistTrigger(e);

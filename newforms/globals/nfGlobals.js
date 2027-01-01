@@ -170,6 +170,7 @@ const SETLIST_DATA = {
                                 'Submit edit',
                                 'Show checked only',
                                 'Delete this setlist',
+                                'Print setlist',
                                 'Return'        
                             ],
     otherEditActions:       [
@@ -177,6 +178,7 @@ const SETLIST_DATA = {
                                 'Submit edit',
                                 'Show all',
                                 'Delete this setlist',
+                                'Print setlist',
                                 'Return'
                             ],                            
     color1:                 '#FDE2E4',
@@ -196,6 +198,10 @@ const SETLIST_DATA = {
     setlistResponse:        "C11",
     setlistDocsSheetName:   "Setlist documents",
     setlistPdfsSheetName:   "Setlist pdfs",
+    partsDropdownLabel:     "C13",
+    partsDropdownInput:     "D13",
+    partsDdLabelText:       "Parts: ",
+    printPartActions:       ['Actions', 'Write part', 'Return'],
 
 }
 

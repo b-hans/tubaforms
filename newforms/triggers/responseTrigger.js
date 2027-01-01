@@ -12,15 +12,17 @@ function responseTrigger (e) {
 
         const setlistDisplay = sheet.getRange(SETLIST_DATA.display);
 
-        // setlistDisplay.setValue (STATUS);
 
-        if (STATUS == "EDIT_SETLIST" && a1 != SETLIST_DATA.setlistResponse) {
+        if ((STATUS == "EDIT_SETLIST" || STATUS == "PRINT_SETLIST") && 
+            a1 != SETLIST_DATA.setlistResponse) {
             range.setValue(e.oldValue);
             setlistDisplay.setValue ("Invalid! " + a1);
             sheet.getRange(SETLIST_DATA.setlistResponse).activate();
             return true;
         }
-        else if (STATUS != "EDIT_SETLIST" && a1 != RESPONSE_RANGE) {
+        else if (STATUS != "EDIT_SETLIST" && 
+                 STATUS != "PRINT_SETLIST" && 
+                 a1 != RESPONSE_RANGE) {
             range.setValue(e.oldValue);
             display.setValue ("Invalid!");
             sheet.getRange(RESPONSE_RANGE).activate();
@@ -28,7 +30,7 @@ function responseTrigger (e) {
         }
 
         let responseRange;
-        if (STATUS == "EDIT_SETLIST") {
+        if (STATUS == "EDIT_SETLIST" || STATUS == "PRINT_SETLIST") {
             responseRange = sheet.getRange(SETLIST_DATA.setlistResponse);
         }
         else {
@@ -36,6 +38,12 @@ function responseTrigger (e) {
         }
 
         switch (value) {
+
+            case "Yes, re-write this document":
+                CACHE.put ('RESPONSE_STATUS', 'NO', 300);
+                Utils.clearRange(responseRange);
+                responseRange.setBackground(NF_IN_COLOR);
+                return doWritePartSetlist({sheet: sheet});
 
             case "Yes, delete this song":
                 CACHE.put ('RESPONSE_STATUS', 'NO', 300);
